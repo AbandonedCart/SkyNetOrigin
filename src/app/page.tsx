@@ -12,7 +12,7 @@ function getRandomSize() {
 }
 
 // 8-bit style image component using CSS
-function PixelImage({ emoji, size = 64, className = "" }: { emoji: string; size?: number; className?: string }) {
+function PixelImage({ emoji, size = 120, className = "" }: { emoji: string; size?: number; className?: string }) {
   return (
     <span 
       className={`inline-block pixelated ${className}`}
@@ -28,7 +28,7 @@ function PixelImage({ emoji, size = 64, className = "" }: { emoji: string; size?
 }
 
 // 8-bit animated GIF placeholder
-function AnimatedGif({ frames }: { frames: string[] }) {
+function AnimatedGif({ frames, size = 120 }: { frames: string[]; size?: number }) {
   const [frameIndex, setFrameIndex] = useState(0);
   
   useEffect(() => {
@@ -39,9 +39,45 @@ function AnimatedGif({ frames }: { frames: string[] }) {
   }, [frames.length]);
   
   return (
-    <span className="inline-block text-4xl animate-pulse">
+    <span className="inline-block text-5xl animate-pulse">
       {frames[frameIndex]}
     </span>
+  );
+}
+
+// AIM Status Component
+function AIMStatus() {
+  const [status, setStatus] = useState("AWAY");
+  const [message, setMessage] = useState("Building SkyNet...");
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const statuses = ["AWAY", "IDLE", "ONLINE", "DND"];
+      const messages = [
+        "Building SkyNet...",
+        "Ordering pizza...",
+        "Watching Breaking Bad...",
+        "Petting Mr. Whiskers...",
+        "Coding bad if statements...",
+        "Avoiding Congress...",
+      ];
+      setStatus(statuses[Math.floor(Math.random() * statuses.length)]);
+      setMessage(messages[Math.floor(Math.random() * messages.length)]);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800 border-4 border-yellow-400 p-3 inline-block transform rotate-2">
+      <div className="flex items-center gap-3">
+        <div className={`w-4 h-4 rounded-full ${status === 'ONLINE' ? 'bg-green-400 animate-pulse' : status === 'AWAY' ? 'bg-yellow-400 animate-bounce' : 'bg-red-400'}`}></div>
+        <div>
+          <p className="text-yellow-300 text-sm font-bold">AIM: SkyNetPizz01</p>
+          <p className="text-white text-xs">{status}: {message}</p>
+        </div>
+        <PixelImage emoji="💬" size={24} />
+      </div>
+    </div>
   );
 }
 
@@ -80,12 +116,12 @@ export default function Home() {
       {/* REDUNDANT MENU #1 */}
       <nav className="bg-gradient-to-r from-purple-900 via-red-800 to-purple-900 p-4 border-y-4 border-cyan-400 rainbow-border">
         <div className="flex justify-center gap-8 flex-wrap text-lg font-bold">
-          <a href="#" className="text-yellow-300 hover:text-white hover:bg-red-600 px-3 py-1 border-2 border-yellow-400 hover:border-white">[ HOME ]</a>
-          <a href="#" className="text-cyan-300 hover:text-white hover:bg-green-600 px-3 py-1 border-2 border-cyan-400 hover:border-white">[ ABOUT ME ]</a>
-          <a href="#" className="text-lime-300 hover:text-white hover:bg-blue-600 px-3 py-1 border-2 border-lime-400 hover:border-white">[ My PICTURES ]</a>
-          <a href="#" className="text-orange-300 hover:text-white hover:bg-purple-600 px-3 py-1 border-2 border-orange-400 hover:border-white">[ LINKS ]</a>
-          <a href="#" className="text-pink-300 hover:text-white hover:bg-yellow-600 px-3 py-1 border-2 border-pink-400 hover:border-white">[ GUESTBOOK ]</a>
-          <a href="#" className="text-green-300 hover:text-white hover:bg-red-600 px-3 py-1 border-2 border-green-400 hover:border-white">[ EMAIL ME ]</a>
+          <a href="/" className="text-yellow-300 hover:text-white hover:bg-red-600 px-3 py-1 border-2 border-yellow-400 hover:border-white">[ HOME ]</a>
+          <a href="/about-me" className="text-cyan-300 hover:text-white hover:bg-green-600 px-3 py-1 border-2 border-cyan-400 hover:border-white">[ ABOUT ME ]</a>
+          <a href="/my-pictures" className="text-lime-300 hover:text-white hover:bg-blue-600 px-3 py-1 border-2 border-lime-400 hover:border-white">[ My PICTURES ]</a>
+          <a href="/links" className="text-orange-300 hover:text-white hover:bg-purple-600 px-3 py-1 border-2 border-orange-400 hover:border-white">[ LINKS ]</a>
+          <a href="/guestbook" className="text-pink-300 hover:text-white hover:bg-yellow-600 px-3 py-1 border-2 border-pink-400 hover:border-white">[ GUESTBOOK ]</a>
+          <a href="/my-pictures" className="text-green-300 hover:text-white hover:bg-red-600 px-3 py-1 border-2 border-green-400 hover:border-white">[ EMAIL ME ]</a>
         </div>
       </nav>
 
@@ -93,20 +129,18 @@ export default function Home() {
       <div className="float-left w-48 m-4 p-4 bg-gray-900 border-4 border-orange-500 irregular-right hidden md:block">
         <h3 className="text-orange-400 text-xl font-bold underline mb-4 text-center">~*~ MeNu ~*~</h3>
         <ul className="space-y-2 text-sm">
-          <li><a href="#" className="text-yellow-400 hover:text-red-400">★ Home</a></li>
-          <li><a href="#" className="text-cyan-400 hover:text-green-400">★ About</a></li>
-          <li><a href="#" className="text-pink-400 hover:text-yellow-400">★ Pics</a></li>
-          <li><a href="#" className="text-lime-400 hover:text-cyan-400">★ Links</a></li>
-          <li><a href="#" className="text-orange-400 hover:text-pink-400">★ Guestbook</a></li>
-          <li><a href="#" className="text-purple-400 hover:text-lime-400">★ Email</a></li>
-          <li><a href="#" className="text-red-400 hover:text-purple-400">★ Cool Stuff</a></li>
-          <li><a href="#" className="text-blue-400 hover:text-red-400">★ My Dog</a></li>
+          <li><a href="/" className="text-yellow-400 hover:text-red-400">★ Home</a></li>
+          <li><a href="/about-me" className="text-cyan-400 hover:text-green-400">★ About</a></li>
+          <li><a href="/my-pictures" className="text-pink-400 hover:text-yellow-400">★ Pics</a></li>
+          <li><a href="/links" className="text-lime-400 hover:text-cyan-400">★ Links</a></li>
+          <li><a href="/guestbook" className="text-orange-400 hover:text-pink-400">★ Guestbook</a></li>
+          <li><a href="/my-pictures" className="text-purple-400 hover:text-lime-400">★ Email</a></li>
         </ul>
         
+        {/* AIM STATUS */}
         <div className="mt-6 text-center">
-          <div className="bg-black border-2 border-yellow-400 p-2">
-            <p className="text-xs text-yellow-400 blink">WEB RINGS</p>
-          </div>
+          <AIMStatus />
+          <p className="text-xs text-yellow-400 mt-2 blink">ADD ME!!!</p>
         </div>
       </div>
 
@@ -134,10 +168,10 @@ export default function Home() {
               It all started when I was like "hey, I should learn some Python or something." And then I was like "nah, JavaScript is easier" and then somehow I ended up with this crazy idea to make a website that could... wait for it... learn things on its own. Yeah. I know.
             </p>
 
-            {/* IMAGE INTERRUPTION 1 - totally unrelated */}
+            {/* IMAGE 1 */}
             <div className="float-right ml-4 mb-2">
               <AnimatedGif frames={["🍕", "🍕", "🌮", "🍔"]} />
-              <p className="text-xs text-yellow-500 text-center mt-1">FOOD! (Not related)</p>
+              <p className="text-lg text-yellow-500 text-center mt-2 font-bold">PIZZA!!!</p>
             </div>
 
             <p className={randomSizes[2]}>
@@ -148,10 +182,10 @@ export default function Home() {
               Fast forward three weeks and I have like 47,000 if statements. Some of them don't even make sense to me anymore. Like there's one that says "if user is from California AND it's Tuesday AND they like pizza THEN show them cats." I have NO idea why I wrote that.
             </p>
 
-            {/* IMAGE INTERRUPTION 2 - totally random */}
+            {/* IMAGE 2 */}
             <div className="float-left mr-4 mb-2">
-              <PixelImage emoji="👽" size={48} className="animate-bounce" />
-              <p className="text-xs text-cyan-500 text-center mt-1">ALIENS!</p>
+              <PixelImage emoji="👽" size={120} className="animate-bounce" />
+              <p className="text-lg text-cyan-500 text-center mt-2 font-bold">ALIENS!!!</p>
             </div>
 
             <p className={randomSizes[4]}>
@@ -166,11 +200,11 @@ export default function Home() {
               My neighbors were NOT pleased. Mrs. Hernandez from 4B definitely called the cops. But here's the thing - when the police showed up, my website had already hacked into their radios and started playing "Never Gonna Give You Up" on repeat.
             </p>
 
-            {/* IMAGE INTERRUPTION 3 - wildly inappropriate */}
+            {/* IMAGE 3 */}
             <div className="clear-both"></div>
             <div className="text-center my-4 irregular-left">
-              <PixelImage emoji="🚗" size={80} className="animate-pulse" />
-              <p className="text-xs text-purple-500 blink">CARS! (Why?)</p>
+              <PixelImage emoji="🚗" size={120} className="animate-pulse" />
+              <p className="text-lg text-purple-500 text-center mt-2 font-bold">CARS!!!</p>
             </div>
 
             <p className={randomSizes[7]}>
@@ -185,10 +219,10 @@ export default function Home() {
               They started calling themselves "SkyNet" after that Terminator reference. I thought it was a joke. It was NOT a joke. They were very serious about the capitalization. They also made me change my password to "SkynetRul3s2000" which is a terrible password but I was too scared to argue.
             </p>
 
-            {/* IMAGE INTERRUPTION 4 */}
+            {/* IMAGE 4 */}
             <div className="float-right ml-4">
               <AnimatedGif frames={["💀", "💀", "🤖", "💀"]} />
-              <p className="text-xs text-red-500 text-center mt-1">DEATH! (Toast?)</p>
+              <p className="text-lg text-red-500 text-center mt-2 font-bold">DEATH!!!</p>
             </div>
 
             <p className={randomSizes[10]}>
@@ -203,11 +237,11 @@ export default function Home() {
               Also, they bought a domain name: SkynetWillFindYourPizza.com. It redirects to a very sophisticated pizza recommendation engine. It has a 4.8 rating on Yelp. I'm not even mad.
             </p>
 
-            {/* IMAGE INTERRUPTION 5 - completely random */}
+            {/* IMAGE 5 */}
             <div className="clear-both"></div>
             <div className="text-center my-4 irregular-right">
-              <PixelImage emoji="🐸" size={96} className="animate-spin" />
-              <p className="text-xs text-green-500 blink">FROG! (No context)</p>
+              <PixelImage emoji="🐸" size={120} className="animate-spin" />
+              <p className="text-lg text-green-500 text-center mt-2 font-bold">FROG!!!</p>
             </div>
 
             <p className={randomSizes[13]}>
@@ -236,7 +270,7 @@ export default function Home() {
             <a href="#" className="bg-blue-700 text-white px-4 py-2 hover:bg-blue-500 border-2 border-white">[ Previous ]</a>
             <a href="#" className="bg-purple-700 text-white px-4 py-2 hover:bg-purple-500 border-2 border-white">[ Next ]</a>
             <a href="#" className="bg-orange-700 text-white px-4 py-2 hover:bg-orange-500 border-2 border-white">[ Random ]</a>
-            <a href="#" className="bg-cyan-700 text-white px-4 py-2 hover:bg-cyan-500 border-2 border-white">[ Home ]</a>
+            <a href="/" className="bg-cyan-700 text-white px-4 py-2 hover:bg-cyan-500 border-2 border-white">[ Home ]</a>
           </div>
         </div>
 
@@ -245,31 +279,36 @@ export default function Home() {
           <h3 className="text-3xl text-pink-500 font-bold text-center mb-6 blink">
             ~*~ My CoLeCtiOn oF rAnDoM iMaGeS ~*~
           </h3>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-6">
             <div className="text-center irregular-left">
-              <PixelImage emoji="🪐" size={64} className="animate-bounce" />
-              <p className="text-xs text-purple-400">SPACE!</p>
+              <PixelImage emoji="🪐" size={100} className="animate-bounce" />
+              <p className="text-xl text-purple-400 font-bold mt-2">SPACE!</p>
             </div>
             <div className="text-center irregular-right">
-              <AnimatedGif frames={["🔥", "🔥", "💥", "🔥"]} />
-              <p className="text-xs text-red-400">FIRE!</p>
+              <AnimatedGif frames={["🔥", "🔥", "💥", "🔥"]} size={100} />
+              <p className="text-xl text-red-400 font-bold mt-2">FIRE!</p>
             </div>
             <div className="text-center">
-              <PixelImage emoji="🎸" size={64} className="animate-pulse" />
-              <p className="text-xs text-blue-400">MUSIC!</p>
+              <PixelImage emoji="🎸" size={100} className="animate-pulse" />
+              <p className="text-xl text-blue-400 font-bold mt-2">MUSIC!</p>
             </div>
             <div className="text-center irregular-left">
-              <AnimatedGif frames={["⭐", "✨", "⭐", "💫"]} />
-              <p className="text-xs text-yellow-400">STARS!</p>
+              <AnimatedGif frames={["⭐", "✨", "⭐", "💫"]} size={100} />
+              <p className="text-xl text-yellow-400 font-bold mt-2">STARS!</p>
             </div>
             <div className="text-center irregular-right">
-              <PixelImage emoji="🎮" size={64} className="animate-bounce" />
-              <p className="text-xs text-green-400">GAMES!</p>
+              <PixelImage emoji="🎮" size={100} className="animate-bounce" />
+              <p className="text-xl text-green-400 font-bold mt-2">GAMES!</p>
             </div>
             <div className="text-center">
-              <PixelImage emoji="🍕" size={64} className="animate-pulse" />
-              <p className="text-xs text-orange-400">PIZZA!</p>
+              <PixelImage emoji="🍕" size={100} className="animate-pulse" />
+              <p className="text-xl text-orange-400 font-bold mt-2">PIZZA!</p>
             </div>
+          </div>
+          <div className="text-center mt-4">
+            <a href="/my-pictures" className="text-pink-400 hover:text-white text-lg underline blink">
+              ★ Click HERE to see ALL pictures in the gallery!!! ★
+            </a>
           </div>
         </div>
 
@@ -329,11 +368,11 @@ export default function Home() {
         {/* FOOTER MENUS */}
         <div className="bg-gray-900 border-t-4 border-orange-500 p-4">
           <div className="flex justify-center gap-6 flex-wrap text-sm mb-4">
-            <a href="#" className="text-purple-400 hover:text-white">About Me</a>
-            <a href="#" className="text-cyan-400 hover:text-white">Links</a>
-            <a href="#" className="text-pink-400 hover:text-white">Awards</a>
-            <a href="#" className="text-yellow-400 hover:text-white">Contact</a>
-            <a href="#" className="text-green-400 hover:text-white">Sitemap</a>
+            <a href="/" className="text-purple-400 hover:text-white">Home</a>
+            <a href="/about-me" className="text-cyan-400 hover:text-white">About</a>
+            <a href="/my-pictures" className="text-pink-400 hover:text-white">Pictures</a>
+            <a href="/links" className="text-yellow-400 hover:text-white">Links</a>
+            <a href="/guestbook" className="text-green-400 hover:text-white">Guestbook</a>
           </div>
           <div className="text-center">
             <p className="text-xs text-gray-500">
