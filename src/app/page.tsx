@@ -45,25 +45,38 @@ function AnimatedGif({ frames, size = 120 }: { frames: string[]; size?: number }
   );
 }
 
-// AIM Status Component
+// AIM Status Component - deterministic per visit based on timestamp
 function AIMStatus() {
   const [status, setStatus] = useState("AWAY");
   const [message, setMessage] = useState("Building SkyNet...");
 
   useEffect(() => {
+    // Use deterministic selection based on current time (changes per visit)
+    const statuses = ["AWAY", "IDLE", "ONLINE", "DND"];
+    const messages = [
+      "Building SkyNet...",
+      "Ordering pizza...",
+      "Watching Breaking Bad...",
+      "Petting Mr. Whiskers...",
+      "Coding bad if statements...",
+      "Avoiding Congress...",
+    ];
+    
+    // Use current timestamp to determine index - deterministic per visit
+    const now = Date.now();
+    const statusIndex = now % statuses.length;
+    const messageIndex = now % messages.length;
+    
+    setStatus(statuses[statusIndex]);
+    setMessage(messages[messageIndex]);
+
+    // Update every minute so it changes during long visits
     const interval = setInterval(() => {
-      const statuses = ["AWAY", "IDLE", "ONLINE", "DND"];
-      const messages = [
-        "Building SkyNet...",
-        "Ordering pizza...",
-        "Watching Breaking Bad...",
-        "Petting Mr. Whiskers...",
-        "Coding bad if statements...",
-        "Avoiding Congress...",
-      ];
-      setStatus(statuses[Math.floor(Math.random() * statuses.length)]);
-      setMessage(messages[Math.floor(Math.random() * messages.length)]);
-    }, 3000);
+      const currentTime = Date.now();
+      setStatus(statuses[currentTime % statuses.length]);
+      setMessage(messages[currentTime % messages.length]);
+    }, 60000);
+    
     return () => clearInterval(interval);
   }, []);
 
